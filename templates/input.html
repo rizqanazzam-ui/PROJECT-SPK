@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    
+    <div class="col-lg-8">
+        <div class="card p-4 mb-4">
+            <h4 class="fw-bold text-primary mb-3"><i class="bi bi-plus-circle-fill"></i> Input Data Desa Baru</h4>
+            <p class="text-muted small">Masukkan data indikator kesehatan untuk menambahkan desa baru ke dalam sistem perhitungan.</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="/input" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nama Desa / Kelurahan</label>
+                    <input type="text" name="desa" class="form-control" placeholder="Contoh: Desa Maccini Sombala" required>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">C1. Ibu Hamil Normal (Org)</label>
+                        <input type="number" step="0.01" name="c1" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">C2. Bayi Gizi Normal (Org)</label>
+                        <input type="number" step="0.01" name="c2" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">C3. Ibu Hamil Periksa (Org)</label>
+                        <input type="number" step="0.01" name="c3" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">C4. Ibu Hamil TTD (Org)</label>
+                        <input type="number" step="0.01" name="c4" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">C5. Anak Terpantau (Org)</label>
+                        <input type="number" step="0.01" name="c5" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-danger">C6. Anak Gizi Buruk (Org)</label>
+                        <input type="number" step="0.01" name="c6" class="form-control border-danger" required>
+                        <div class="form-text text-danger small">*Kriteria Prioritas Utama</div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-grid gap-2">
+                    <button type="submit" class="btn btn-primary fw-bold">
+                        <i class="bi bi-save"></i> Simpan Data
+                    </button>
+                    <a href="/hasil" class="btn btn-outline-secondary">Lihat Hasil Perankingan</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card p-4 bg-light">
+            <h5 class="fw-bold mb-3"><i class="bi bi-sliders"></i> Konfigurasi Bobot</h5>
+            <p class="small text-muted">Bobot saat ini ditentukan menggunakan metode AHP (Perbandingan Berpasangan). Nilai bobot bersifat statis sesuai perhitungan matriks.</p>
+            
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    C1. Ibu Hamil Normal
+                    <span class="badge bg-secondary rounded-pill">15%</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    C2. Bayi Gizi Normal
+                    <span class="badge bg-secondary rounded-pill">15%</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    C3. Ibu Hamil Periksa
+                    <span class="badge bg-secondary rounded-pill">10%</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    C4. Ibu Hamil TTD
+                    <span class="badge bg-primary rounded-pill">10%</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    C5. Anak Terpantau
+                    <span class="badge bg-danger rounded-pill">25%</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                    C6. Anak Gizi Buruk
+                    <span class="badge bg-danger rounded-pill">25%</span>
+                </li>
+            </ul>
+            
+            <div class="alert alert-warning mt-3 small">
+                <i class="bi bi-info-circle"></i> Untuk mengubah nilai bobot, silakan lakukan perhitungan ulang matriks AHP pada file sumber sistem.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
